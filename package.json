@@ -1,0 +1,40 @@
+{
+  "name": "url-checker-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "api:dev": "pnpm --filter @url-checker/api start:dev",
+    "api:build": "pnpm --filter @url-checker/api build",
+    "api:start": "pnpm --filter @url-checker/api start",
+    "web:dev": "pnpm --filter @url-checker/web dev",
+    "web:build": "pnpm --filter @url-checker/web build",
+    "web:preview": "pnpm --filter @url-checker/web preview",
+    "web:lint": "pnpm --filter @url-checker/web lint",
+    "lint": "pnpm --filter @url-checker/api lint && pnpm --filter @url-checker/web lint",
+    "format": "pnpm --filter @url-checker/api format && pnpm --filter @url-checker/web format",
+    "test": "pnpm --filter @url-checker/api test",
+    "test:unit": "pnpm --filter @url-checker/api test:unit",
+    "test:integration": "pnpm --filter @url-checker/api test:integration",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.9.4"
+  },
+  "lint-staged": {
+    "*.{json,md,yml,yaml}": [
+      "pnpm exec prettier --write"
+    ],
+    "apps/api/**/*.{ts,js,mjs,cjs}": [
+      "pnpm --filter @url-checker/api exec eslint --fix",
+      "pnpm --filter @url-checker/api exec prettier --write"
+    ],
+    "apps/web/**/*.{ts,tsx,js,mjs,cjs}": [
+      "pnpm --filter @url-checker/web exec eslint --fix",
+      "pnpm --filter @url-checker/web exec prettier --write"
+    ]
+  }
+}
