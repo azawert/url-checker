@@ -22,7 +22,7 @@ export const CreateJobForm = memo(function CreateJobForm() {
   const createJob = useCreateJobMutation();
   const visibleErrors = validation.errors.slice(0, MAX_VISIBLE_VALIDATION_ERRORS);
   const shouldShowValidation = hasTriedSubmit || createFormText.trim().length > 0;
-  const canSubmit = !createJob.isPending;
+  const canSubmit = !createJob.isPending && validation.isValid;
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
@@ -41,8 +41,8 @@ export const CreateJobForm = memo(function CreateJobForm() {
     <Panel subtitle="Каждый URL должен быть на отдельной строке" title="Создать задание">
       <form
         className="create-job-form"
-        onSubmit={(event) => {
-          void handleSubmit(event);
+        onSubmit={(evt) => {
+          handleSubmit(evt).catch(() => null);
         }}
       >
         <Textarea
@@ -62,8 +62,8 @@ export const CreateJobForm = memo(function CreateJobForm() {
 
         {shouldShowValidation && visibleErrors.length > 0 ? (
           <div className="create-job-form__errors">
-            {visibleErrors.map((error) => (
-              <ErrorText compact key={error}>
+            {visibleErrors.map((error, idx) => (
+              <ErrorText compact key={error + idx}>
                 {error}
               </ErrorText>
             ))}

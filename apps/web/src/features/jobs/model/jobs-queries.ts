@@ -12,9 +12,9 @@ export function useJobsListQuery() {
   });
 }
 
-export function useJobDetailsQuery(jobId: string) {
+export function useJobDetailsQuery(jobId: string | null) {
   return useQuery<JobDetails>({
-    queryKey: jobsQueryKeys.detail(jobId),
+    queryKey: jobId ? jobsQueryKeys.detail(jobId) : jobsQueryKeys.list(),
     queryFn: () => {
       if (!jobId) {
         throw new Error('Job id is required');

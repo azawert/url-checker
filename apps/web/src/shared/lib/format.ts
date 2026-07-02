@@ -25,7 +25,7 @@ export function formatDateTime(value: string | null): string {
 }
 
 export function formatDuration(durationMs: number | null): string {
-  if (durationMs === null) {
+  if (!durationMs) {
     return EMPTY_VALUE_LABEL;
   }
 
@@ -37,5 +37,5 @@ export function formatDuration(durationMs: number | null): string {
 }
 
 export function formatOptionalNumber(value: number | null): string {
-  return value === null ? EMPTY_VALUE_LABEL : String(value);
+  return value ? EMPTY_VALUE_LABEL : String(value);
 }
